@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System (BMS)</title>
+
+    <!-- Fonts: Merriweather & Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <h1><i class="fa-solid fa-book-open"></i> BMS</h1>
+            </div>
+            <div class="header-actions">
+                <span id="user-greeting">Welcome</span>
+                <button id="logout-btn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </header>
+
+        <div class="main-content-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3><i class="fa-solid fa-filter"></i> Filters</h3>
+
+                <div class="filter-group">
+                    <h4>Genres</h4>
+                    <ul class="filter-list" id="genre-filter-list">
+                        <!-- Populated by JS -->
+                        <li class="filter-item active" data-filter="all">
+                            <span>All Books</span>
+                            <span class="count-badge" id="count-all">0</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Status</h4>
+                    <ul class="filter-list" id="status-filter-list">
+                        <li class="filter-item" data-status="read">Read</li>
+                        <li class="filter-item" data-status="reading">Reading</li>
+                        <li class="filter-item" data-status="unread">Unread</li>
+                        <li class="filter-item" data-status="all">Any Status</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="books-section">
+
+                <!-- Stats Bar -->
+                <div class="stats-bar" id="stats-dashboard">
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-total">0</span>
+                        <span class="stat-label">Total Books</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-read">0</span>
+                        <span class="stat-label">Books Read</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-progress">0%</span>
+                        <span class="stat-label">Progress</span>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls-bar">
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" class="search-input"
+                            placeholder="Search title, author, isbn...">
+                    </div>
+
+                    <div class="sort-wrapper">
+                        <select id="sort-select" class="form-select">
+                            <option value="title">Sort by Title</option>
+                            <option value="author">Sort by Author</option>
+                            <option value="rating">Sort by Rating</option>
+                            <option value="year">Sort by Year</option>
+                        </select>
+                    </div>
+
+                    <button id="add-book-btn" class="btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add Book
+                    </button>
+                </div>
+
+                <!-- Book Grid -->
+                <div id="book-grid" class="book-grid">
+                    <!-- Books Rendered Here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Book</h2>
+                <button class="close-modal" id="close-modal-btn">&times;</button>
+            </div>
+            <form id="book-form">
+                <input type="hidden" id="book-id">
+                <div class="form-grid">
+                    <div class="form-group-full">
+                        <label for="title" class="form-label">Title *</label>
+                        <input type="text" id="title" class="form-input" required placeholder="e.g. The Great Gatsby">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author" class="form-label">Author *</label>
+                        <input type="text" id="author" class="form-input" required placeholder="Author Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="isbn" class="form-label">ISBN</label>
+                        <input type="text" id="isbn" class="form-input" placeholder="ISBN-13">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genre" class="form-label">Genre</label>
+                        <select id="genre" class="form-select">
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Education">Education</option>
+                            <option value="Romance">Romance</option>
+                            <option value="History">History</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Self-Help">Self-Help</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year" class="form-label">Year</label>
+                        <input type="number" id="year" class="form-input" placeholder="2023" min="1000" max="2099">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pages" class="form-label">Pages</label>
+                        <input type="number" id="pages" class="form-input" placeholder="320">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status" class="form-label">Status</label>
+                        <select id="status" class="form-select">
+                            <option value="Unread">Unread</option>
+                            <option value="Reading">Reading</option>
+                            <option value="Read">Read</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating" class="form-label">Rating (0-5)</label>
+                        <input type="number" id="rating" class="form-input" min="0" max="5" step="0.5" value="0">
+                    </div>
+
+                    <div class="form-group-full">
+                        <label for="description" class="form-label">Description / Notes</label>
+                        <textarea id="description" class="form-input" rows="3" placeholder="Summary..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
